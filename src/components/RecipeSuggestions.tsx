@@ -1,11 +1,12 @@
-import { usePantry, useRecipes } from '../hooks/usePantry';
-import { useRecipes as useRecipeData } from '../hooks/useRecipes';
+import { useState } from 'react';
+import { usePantry } from '../hooks/usePantry';
+import { useRecipes } from '../hooks/useRecipes';
 import { cn } from '../lib/utils';
 import { Utensils, Clock, Flame, Star, Sparkles } from 'lucide-react';
 
 export function RecipeSuggestions() {
   const { items, loading: pantryLoading } = usePantry();
-  const { recipes, loading: recipesLoading, getRecipesForIngredients } = useRecipeData();
+  const { recipes, loading: recipesLoading, getRecipesForIngredients } = useRecipes();
   
   const [suggestedRecipes, setSuggestedRecipes] = useState<any[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);

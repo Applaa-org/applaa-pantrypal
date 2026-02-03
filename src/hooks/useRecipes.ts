@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getRecipes, getRecipesByIngredients, addRecipe, type Recipe } from '../lib/api';
+import { getRecipes, getRecipesByIngredients, addRecipe as addRecipeAPI, type Recipe } from '../lib/api';
 
 export function useRecipes() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -30,9 +30,11 @@ export function useRecipes() {
       setError(null);
       const data = await getRecipesByIngredients(ingredients);
       setRecipes(data);
+      return data; // Return the data
     } catch (err: any) {
       console.error('Failed to get recipes:', err);
       setError(err.message || 'Failed to get recipes');
+      throw err; // Re-throw the error
     } finally {
       setLoading(false);
     }
@@ -40,7 +42,7 @@ export function useRecipes() {
 
   async function addRecipe(recipe: Omit<Recipe, 'id'>) {
     try {
-      const newRecipe = await addRecipe(recipe);
+      const newRecipe = await addRecipeAPI(recipe);
       setRecipes([newRecipe, ...recipes]);
     } catch (err: any) {
       console.error('Failed to add recipe:', err);
